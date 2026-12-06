@@ -1,0 +1,32 @@
+{
+  "name": "jiohotstar-desktop-mod",
+  "version": "1.0.0",
+  "description": "Unofficial premium-black desktop wrapper for the official JioHotstar website",
+  "main": "src/main.js",
+  "author": "Local Desktop App",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "in.desktop.jiohotstar",
+    "productName": "JioHotstar Desktop",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "JioHotstar-Desktop-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
